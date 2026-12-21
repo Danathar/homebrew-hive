@@ -13,8 +13,11 @@ cask "quorum-companion" do
   end
 
   depends_on arch: :arm64
-  # App minimumSystemVersion is 14.2; Homebrew only accepts major-version symbols.
-  depends_on macos: ">= :sonoma"
+  # The app's minimumSystemVersion is 14.2, but Homebrew only accepts
+  # major-version symbols (":sonoma" already means ">= 14"; audit rejects the
+  # ">= :sonoma" string form and "14.2"). The 14.2 patch floor is enforced by
+  # the app bundle itself at launch.
+  depends_on macos: :sonoma
 
   app "Quorum Companion.app"
 
