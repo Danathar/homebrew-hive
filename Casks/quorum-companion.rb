@@ -15,9 +15,15 @@ cask "quorum-companion" do
   depends_on arch: :arm64
   # The app's minimumSystemVersion is 14.2, but Homebrew only accepts
   # major-version symbols (":sonoma" already means ">= 14"; audit rejects the
-  # ">= :sonoma" string form and "14.2"). The 14.2 patch floor is enforced by
-  # the app bundle itself at launch.
+  # ">= :sonoma" string form and "14.2"). So :sonoma gates the major version
+  # and the preflight below refuses 14.0/14.1 before the app is installed.
   depends_on macos: :sonoma
+
+  preflight do
+    if MacOS.full_version < "14.2"
+      odie "Quorum Companion requires macOS 14.2 or later (found #{MacOS.full_version})."
+    end
+  end
 
   app "Quorum Companion.app"
 
