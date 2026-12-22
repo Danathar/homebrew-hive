@@ -25,7 +25,7 @@ cask "quorum-companion" do
     run "/bin/sh",
         args: [
           "-c",
-          'v=$(/usr/bin/sw_vers -productVersion); ' \
+          "v=$(/usr/bin/sw_vers -productVersion); " \
           '[ "$(printf "%s\\n14.2\\n" "$v" | /usr/bin/sort -V | /usr/bin/head -n1)" = "14.2" ] || ' \
           '{ echo "Quorum Companion requires macOS 14.2 or later (found $v)." >&2; exit 1; }',
         ]
