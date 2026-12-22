@@ -21,6 +21,10 @@ cask "quorum-companion" do
 
   app "Quorum Companion.app"
 
+  # `preflight_steps` and `run` are Homebrew's declarative install-steps DSL
+  # (Cask::Artifact::PreflightSteps / InstallSteps#run); a non-zero exit aborts
+  # the install and stderr is shown. The legacy `preflight do` block is
+  # rejected by this tap's `brew style`.
   preflight_steps do
     run "/bin/sh",
         args: [
