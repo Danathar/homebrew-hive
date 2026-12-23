@@ -74,8 +74,11 @@ and opens a `quorum-companion cask behind upstream` issue when a newer release e
 2. Compute the archive checksum:
    `curl -sL https://github.com/hivecommons/quorum-companion/releases/download/vX.Y.Z/QuorumCompanion-X.Y.Z-macos-arm64.zip | shasum -a 256`
 3. Update `version` and `sha256` in `Casks/quorum-companion.rb` (the `url`
-   interpolates `version`). Update the macOS floor in `depends_on` and the
-   caveats text if upstream raised it.
+   interpolates `version`). If upstream raised its `minimumSystemVersion`,
+   update the floor in all three places that carry it: the release symbol in
+   `depends_on macos:` (major version only — Homebrew accepts no finer floor
+   there), the `14.2` compared against `sw_vers` in the cask's
+   `preflight_steps` guard, and the caveats text.
 4. Open a PR. The `cask` job in `Tap CI` runs `brew style`,
    `brew audit --cask --strict` and
    `brew fetch --cask hivecommons/hive/quorum-companion` on a macOS runner.
